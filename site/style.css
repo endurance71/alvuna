@@ -180,8 +180,8 @@ h2 { margin: 10px 0 0; font-size: clamp(32px, 4.4vw, 50px); font-weight: 600; li
 /* --- footer -------------------------------------------------------------------------------------- */
 footer { margin-top: 120px; padding: 34px 0 44px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--faint); background: var(--bg-2); }
 .foot { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
-.foot nav { display: flex; gap: 22px; margin-left: auto; }
-.foot a { text-decoration: none; color: var(--muted); }
+.foot nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-left: auto; }
+.foot a { text-decoration: none; color: var(--muted); white-space: nowrap; }
 .foot a:hover { color: var(--text); }
 .legal-note { margin-top: 14px; max-width: 60em; }
 

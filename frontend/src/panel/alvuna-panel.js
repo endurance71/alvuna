@@ -20,8 +20,12 @@ const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
 
 // Material Design Icons paths, drawn inline so the panel does not wait for HA's icon loader.
+// The author's Buy Me a Coffee page, behind the cup in the toolbar.
+const SUPPORT_URL = "https://buymeacoffee.com/endurance71";
+
 const P = {
   menu: "M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z",
+  coffee: "M2,21H20V19H2M20,8H18V5H20M20,3H4V13A4,4 0 0,0 8,17H14A4,4 0 0,0 18,13V10H20A2,2 0 0,0 22,8V5C22,3.89 21.1,3 20,3Z",
   up: "M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z",
   down: "M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z",
   next: "M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z",
@@ -333,6 +337,7 @@ class AlvunaPanel extends HTMLElement {
         <button class="menu ib" data-action="menu" hidden>${svg(P.menu)}</button>
         <h1 class="title">Alvuna</h1>
         <div class="status" role="status" aria-live="polite"></div>
+        <a class="support ib" href="${SUPPORT_URL}" target="_blank" rel="noopener">${svg(P.coffee)}</a>
       </header>
       <main class="content"><div class="content-body"></div><div class="mirror-layer" hidden></div></main>`;
     this.shadowRoot.querySelector("style").textContent += TVS_STYLE + TV_TILE_CSS;
@@ -390,6 +395,8 @@ class AlvunaPanel extends HTMLElement {
     const active = root.activeElement;
     const key = focusKey || active?.dataset?.focus;
     const sel = active && "selectionStart" in active && active.selectionStart != null ? [active.selectionStart, active.selectionEnd] : null;
+    const support = root.querySelector(".support");
+    if (support.title !== t("support")) { support.title = t("support"); support.setAttribute("aria-label", t("support")); }
     const html = this._content();
     const main = root.querySelector(".content-body");
     // The TVs tab takes the whole width (rows of tiles, cards side by side); the Screen tab's lists stay a column.
@@ -981,6 +988,8 @@ h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.01em; displ
 .ib:hover:not(:disabled) { background: var(--alv-hover); color: var(--primary-text-color); }
 .ib:disabled { opacity: .25; cursor: default; }
 .toolbar .ib:hover { background: rgba(255, 255, 255, .12); color: inherit; }
+.toolbar .support { color: inherit; opacity: .85; text-decoration: none; }
+.toolbar .support:hover { opacity: 1; }
 
 .disclose { display: inline-flex; align-items: center; gap: 2px; border: 0; background: transparent; padding: 2px 6px 2px 0; margin: 0; color: var(--alv-accent); font-size: 13px; font-weight: 500; cursor: pointer; border-radius: 6px; }
 .disclose svg { width: 18px; height: 18px; transition: transform .25s cubic-bezier(.22, 1, .36, 1); }

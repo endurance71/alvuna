@@ -6,6 +6,8 @@ collection. Nobody builds a dashboard, and nothing is typed on the TV.
 
 **Website and live demo: [alvuna.shipapp.pl](https://alvuna.shipapp.pl/en/)** ([po polsku](https://alvuna.shipapp.pl/))
 
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/endurance71)
+
 ![Alvuna's home screen on a TV: clock, weather, security with cameras, appliances running](docs/screenshots/home.jpg)
 
 - **A ready layout**: Alvuna builds it from Home Assistant's areas, floors and devices, and keeps it current as they
@@ -68,6 +70,10 @@ scripts/dev-deploy.sh <ssh-host>                # copy to a test Home Assistant,
 The built frontend (`custom_components/alvuna/www`) is committed, so an install from any commit works; CI fails when it
 does not match the sources, so rebuild and commit it with every frontend change. Releases also attach `alvuna.zip`.
 
+## Support
+
+Alvuna is free and open source. If it is useful to you, you can [buy me a coffee](https://buymeacoffee.com/endurance71).
+
 ---
 
 ## Po polsku
@@ -83,3 +89,5 @@ Strona i pokaz na żywo: [alvuna.shipapp.pl](https://alvuna.shipapp.pl/).
 Układ powstaje sam z obszarów i pięter. W panelu **Alvuna** w menu bocznym ukryjesz elementy, zmienisz nazwy
 i kolejność albo dodasz skrypt jako scenę, a w zakładce **Telewizory** zobaczysz, co pokazuje każdy telewizor, wyślesz
 mu polecenie i zmienisz jego ustawienia; na telewizorze przytrzymanie OK na kaflu też pozwala go ukryć.
+
+Alvuna jest darmowa i ma otwarty kod. Jeśli Ci się przydaje, możesz [postawić mi kawę](https://buymeacoffee.com/endurance71).

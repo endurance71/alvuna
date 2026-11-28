@@ -45,6 +45,7 @@ const STRINGS = {
     load_error: "Nie udało się wczytać ustawień Alvuny.", try_again: "Spróbuj ponownie",
     unsaved_leave: "Zmiany jeszcze się zapisują.",
     tabs: { layout: "Ekran", tvs: "Telewizory" },
+    support: "Wesprzyj Alvunę: postaw kawę",
     tvs: {
       intro: "Wybierz telewizor, żeby zobaczyć, co pokazuje, wysłać mu polecenie albo zmienić jego ustawienia.",
       none_title: "Nie ma jeszcze telewizora",
@@ -137,6 +138,7 @@ const STRINGS = {
     load_error: "Alvuna's settings could not be loaded.", try_again: "Try again",
     unsaved_leave: "Changes are still being saved.",
     tabs: { layout: "Screen", tvs: "TVs" },
+    support: "Support Alvuna: buy me a coffee",
     tvs: {
       intro: "Pick a TV to see what it shows, send it a command or change its settings.",
       none_title: "No TV yet",
