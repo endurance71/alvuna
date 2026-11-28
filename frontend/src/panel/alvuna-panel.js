@@ -337,7 +337,7 @@ class AlvunaPanel extends HTMLElement {
         <button class="menu ib" data-action="menu" hidden>${svg(P.menu)}</button>
         <h1 class="title">Alvuna</h1>
         <div class="status" role="status" aria-live="polite"></div>
-        <a class="support ib" href="${SUPPORT_URL}" target="_blank" rel="noopener">${svg(P.coffee)}</a>
+        <a class="support" href="${SUPPORT_URL}" target="_blank" rel="noopener">${svg(P.coffee)}<span></span></a>
       </header>
       <main class="content"><div class="content-body"></div><div class="mirror-layer" hidden></div></main>`;
     this.shadowRoot.querySelector("style").textContent += TVS_STYLE + TV_TILE_CSS;
@@ -396,7 +396,10 @@ class AlvunaPanel extends HTMLElement {
     const key = focusKey || active?.dataset?.focus;
     const sel = active && "selectionStart" in active && active.selectionStart != null ? [active.selectionStart, active.selectionEnd] : null;
     const support = root.querySelector(".support");
-    if (support.title !== t("support")) { support.title = t("support"); support.setAttribute("aria-label", t("support")); }
+    if (support.title !== t("support")) {
+      support.title = t("support");
+      support.querySelector("span").textContent = t("support_short");
+    }
     const html = this._content();
     const main = root.querySelector(".content-body");
     // The TVs tab takes the whole width (rows of tiles, cards side by side); the Screen tab's lists stay a column.
@@ -988,8 +991,15 @@ h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.01em; displ
 .ib:hover:not(:disabled) { background: var(--alv-hover); color: var(--primary-text-color); }
 .ib:disabled { opacity: .25; cursor: default; }
 .toolbar .ib:hover { background: rgba(255, 255, 255, .12); color: inherit; }
-.toolbar .support { color: inherit; opacity: .85; text-decoration: none; }
-.toolbar .support:hover { opacity: 1; }
+/* The Buy Me a Coffee button: the service's own yellow, so it reads on any header colour. */
+.support {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px 0 10px; margin-left: 8px; border-radius: 17px;
+  background: #ffdd00; color: #1a1a1a; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap;
+  transition: transform .2s cubic-bezier(.22, 1, .36, 1), box-shadow .2s;
+}
+.support svg { width: 20px; height: 20px; }
+.support:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0, 0, 0, .25); }
+@media (max-width: 600px) { .support { width: 34px; padding: 0; justify-content: center; } .support span { display: none; } }
 
 .disclose { display: inline-flex; align-items: center; gap: 2px; border: 0; background: transparent; padding: 2px 6px 2px 0; margin: 0; color: var(--alv-accent); font-size: 13px; font-weight: 500; cursor: pointer; border-radius: 6px; }
 .disclose svg { width: 18px; height: 18px; transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
