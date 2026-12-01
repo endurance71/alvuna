@@ -32,7 +32,7 @@ img, svg { display: block; }
 /* The menu: a capsule of clear frosted glass that floats over the page while it scrolls. The header itself takes no
    room (the page's top gradient runs behind it) and lets clicks through around the capsule. */
 .site-head { position: sticky; top: 0; z-index: 50; height: 84px; margin-bottom: -84px; padding: 12px var(--gutter) 0; pointer-events: none; }
-.site-head + .top { padding-top: 76px; }
+.site-head + .top, .site-head + main > .top:first-child { padding-top: 76px; }
 .site-head .nav {
   max-width: calc(var(--wrap) - 2 * var(--gutter)); height: 60px; padding: 0 12px 0 14px; border-radius: 30px; pointer-events: auto;
   background: rgba(251, 249, 246, .42);
@@ -238,7 +238,7 @@ footer { margin-top: 120px; padding: 34px 0 44px; border-top: 1px solid var(--li
   body { font-size: 17px; }
   .nav { gap: 16px; height: 64px; }
   .site-head { height: 66px; margin-bottom: -66px; padding-top: 10px; }
-  .site-head + .top { padding-top: 66px; }
+  .site-head + .top, .site-head + main > .top:first-child { padding-top: 66px; }
   .site-head .nav { height: 52px; padding: 0 8px 0 10px; border-radius: 26px; }
   .brand { font-size: 20px; gap: 10px; }
   .brand img { width: 32px; height: 32px; }

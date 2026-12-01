@@ -17,6 +17,12 @@ A static site (`site/`), served by Caddy on the ShipApp VPS from `/srv/alvuna-si
   LED strip as separate light layers added on top with plus-lighter), camera stills (`img/cam/camera.<id>.jpg`),
   the household's avatars, two photo wallpapers and `img/feat/`, screenshots of the demo for the feature cards. The
   full-size sources stay out of git (`img/src/`).
+- For AI agents (https://llmstxt.org) `node frontend/build-llms.mjs` writes, from the pages: `llms.txt` (what
+  Alvuna is, the pages linked to their Markdown copies), `llms-full.txt` (all pages in one text), a `.html.md`
+  next to each page (its `<main>` as Markdown; each page links it in its head as `rel="alternate"
+  type="text/markdown"`), `sitemap.xml` and `robots.txt`. Run it after changing a page; `deploy-site.sh` stops
+  when they are stale (`--check`). The converter in `frontend/llms/` is a copy of ShipApp's
+  (`apps/brand/lib/llms/html-to-markdown.ts`), so `<main>` wraps all of a page's content.
 - Local preview: `python3 -m http.server 8790 --directory site`.
 
 ## Deploy

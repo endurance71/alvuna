@@ -1,0 +1,23 @@
+# Alvuna
+
+> Alvuna pokazuje dom z Home Assistanta na telewizorze: pokoje, światła, sceny, kamery i pogodę, ułożone pod pilota. Parowanie kodem, bez budowania dashboardu. Alvuna puts your Home Assistant home on the TV: rooms, lights, scenes, cameras and weather, laid out for the remote.
+
+Alvuna to produkt ShipApp (https://shipapp.pl). Każda strona ma wersję Markdown pod adresem strony z dopiskiem .md (strona główna: /index.html.md). Every page has a Markdown copy at its address + .md (home: /index.html.md).
+
+## Polski
+
+- [Alvuna · Home Assistant na telewizorze](https://alvuna.shipapp.pl/index.html.md): Alvuna pokazuje Twój dom z Home Assistanta na telewizorze: pokoje, światła, sceny, kamery i pogodę, ułożone pod pilota. Parowanie kodem, bez budowania dashboardu.
+
+## English
+
+- [Alvuna · Home Assistant on your TV](https://alvuna.shipapp.pl/en/index.html.md): Alvuna puts your Home Assistant home on the TV: rooms, lights, scenes, cameras and weather, laid out for the remote. Paired with a code, no dashboard to build.
+
+## Inne serwisy ShipApp
+
+- [ShipApp, the studio behind Alvuna](https://shipapp.pl/llms.txt)
+- [NiX: a private iPhone messenger](https://nix.shipapp.pl/llms.txt)
+
+## Optional
+
+- [Polityka prywatności · Alvuna](https://alvuna.shipapp.pl/privacy.html.md): Jakie dane przetwarza Alvuna, aplikacja Home Assistant na telewizor, i dlaczego nie trafiają do nas.
+- [Privacy policy · Alvuna](https://alvuna.shipapp.pl/en/privacy.html.md): What data Alvuna, the Home Assistant app for TVs, processes, and why none of it reaches us.

@@ -9,6 +9,9 @@ cd "$(dirname "$0")/.."
 HOST="${ALVUNA_SITE_HOST:-contabo-mtle}"
 TARGET=/srv/alvuna-site
 
+# llms.txt, llms-full.txt and the pages' .md copies must match the pages (frontend/build-llms.mjs).
+node frontend/build-llms.mjs --check
+
 # Cloudflare keeps style.css and tour.js for hours: the pages link them with a hash of their content (?v=), so a new
 # version is a new URL. Done on a copy, so site/ stays as it is in git.
 STAGE=$(mktemp -d)
