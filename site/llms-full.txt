@@ -1,0 +1,465 @@
+# Alvuna
+
+> Alvuna pokazuje dom z Home Assistanta na telewizorze: pokoje, światła, sceny, kamery i pogodę, ułożone pod pilota. Parowanie kodem, bez budowania dashboardu. Alvuna puts your Home Assistant home on the TV: rooms, lights, scenes, cameras and weather, laid out for the remote.
+
+---
+
+Adres: https://alvuna.shipapp.pl/
+
+# Twój dom na telewizorze.
+
+Alvuna pokazuje Home Assistanta na dużym ekranie: pokoje, światła, sceny, kamery i pogodę, ułożone pod pilota. Nie budujesz dashboardu i nic nie wpisujesz na telewizorze.
+
+Jak zacząć [Kod na GitHubie](https://github.com/endurance71/alvuna)
+
+LG webOS · Google TV wkrótce · działa też w przeglądarce telewizora
+
+**Cały dom na jednym ekranie** Ochrona, kamery, to co teraz pracuje, sceny i pokoje. Układ powstaje sam z obszarów Home Assistanta.
+
+To działająca aplikacja z przykładowym domem. Najedź na ekran, żeby sterować samemu.
+
+Jak działa
+
+## Trzy kroki i dom jest na ekranie.
+
+Telewizor nie dostaje Twojego hasła. Pokazuje kod, a Ty potwierdzasz go w Home Assistancie, w którym jesteś już zalogowany.
+
+### Dodaj Alvunę
+
+W Home Assistancie: Ustawienia → Marketplace. Instalacja nie wymaga restartu.
+
+Alvuna Integracja · Home Assistant na telewizorze
+
+Pobierz
+
+### Otwórz aplikację na telewizorze
+
+Alvuna sama znajdzie Home Assistanta w sieci i pokaże kod.
+
+Sparuj ten telewizor
+
+K 7 M 4 Q X
+
+### Wpisz kod w Home Assistancie
+
+Ustawienia → Urządzenia i usługi → Wykryte → Alvuna TV. Po chwili telewizor pokazuje Twój dom.
+
+Kod z telewizora
+
+K7M4QX
+
+Zatwierdź
+
+Co potrafi
+
+## Gotowy układ, który zna Twój dom.
+
+### Układa się sam
+
+Pokoje z obszarów i pięter Home Assistanta, w każdym światła, rolety i termometr. Kamery, domownicy, pogoda i to, co teraz pracuje, trafiają na swoje miejsca. Dodasz urządzenie, a telewizor pokaże je od razu.
+
+### Pokój w panelu z boku
+
+Światła z jasnością, rolety, temperatura i wilgotność. Wszystko pilotem, bez szukania po menu.
+
+### Kamery i dzwonek
+
+Obraz z każdej kamery na całym ekranie. Gdy ktoś zadzwoni, automatyzacja pokaże wejście na każdym telewizorze.
+
+### Wie, co wymaga uwagi
+
+Otwarte okno, zalanie, słaba bateria, koniec prania, jutrzejszy wywóz śmieci. Wszystko w jednym panelu po lewej.
+
+### Ukryjesz zbędne
+
+Przytrzymaj OK na kaflu albo użyj panelu Alvuna w Home Assistancie: ukryjesz, zmienisz nazwę i kolejność. Bez YAML-a.
+
+### Kilka domów na jednym ekranie
+
+Mieszkanie, dom rodziców, działka. Każdy sparowany osobno, przełączasz jednym przyciskiem.
+
+### Dba o ekran OLED
+
+Przyciemnianie, wygaszacz z wędrującym zegarem i niewidoczne przesuwanie obrazu. Animacje płynne nawet na zwykłym telewizorze.
+
+Pod pilota
+
+## Zaprojektowana na kanapę, nie pod myszkę.
+
+Alvuna nie jest stroną Home Assistanta powiększoną na telewizor. Każdy ekran powstał od nowa dla pilota i dla odległości kilku metrów.
+
+01
+
+### Strzałki, OK i Wstecz
+
+Każdy ekran przejdziesz samymi strzałkami. Wstecz zawsze zamyka to, co się otworzyło, a z pierwszego rzędu wraca do telewizora.
+
+02
+
+### Zawsze widać zaznaczenie
+
+Zaznaczony kafel rośnie i jaśnieje. W ustawieniach dodasz obramowanie w kolorze akcentu.
+
+03
+
+### Czytelne z kanapy
+
+Ekran dla obrazu 1920 × 1080 oglądanego z kilku metrów: żaden tekst nie jest mniejszy niż 24 piksele, kafle są duże.
+
+04
+
+### Panele zamiast podstron
+
+Szczegóły wysuwają się z boku, a dom zostaje w tle. Nie gubisz się w menu i zawsze wiesz, jak wrócić.
+
+05
+
+### Przytrzymaj OK
+
+Menu kafla bez wchodzenia w ustawienia: ukryjesz to, czego nie potrzebujesz.
+
+06
+
+### Magic Remote też działa
+
+Wskaźnik zaznacza kafel, kliknięcie to OK, a kółko przewija rzędy.
+
+### Płynna także na zwykłym telewizorze
+
+Animują się tylko przesunięcia i przezroczystość, które liczy karta graficzna. Ekran przerysowuje wyłącznie to, co się zmieniło, a szron jest malowany raz, a nie rozmywany na żywo w każdej klatce. Pliki aplikacji są skompresowane, a ikony bierze z Twojego Home Assistanta.
+
+### Opcje dla słabszych telewizorów
+
+W Ustawieniach na telewizorze, pilotem:
+
+- **Kafle** Szronione szkło (najładniejsze), Przezroczyste albo Pełny kolor (najlżejsze).
+- **Animacje** Wyłączysz je w sekcji Wydajność, gdy telewizor nie nadąża.
+- **Wygaszacz** Po 1 do 60 minutach albo wcale, z przyciemnianiem przed nim.
+- **Ochrona OLED** Obraz co 3 minuty przesuwa się o kilka pikseli.
+- **Wyjście** Aplikacja sama się zamknie, gdy nikt nie używa pilota.
+
+Prywatność
+
+## Twój dom zostaje u Ciebie.
+
+Alvuna nie ma własnej chmury. Telewizor rozmawia tylko z Twoim Home Assistantem, a my nie dostajemy żadnych danych.
+
+[Polityka prywatności](https://alvuna.shipapp.pl/privacy.html)
+
+- Bez konta, rejestracji i reklam.
+- Bez śledzenia: ta strona liczy tylko anonimowe odwiedziny, bez plików cookie.
+- Każdy telewizor ma własnego użytkownika bez uprawnień administratora.
+- Usuniesz telewizor w Home Assistancie, a dostęp znika od razu.
+- Otwarty kod, każdy może sprawdzić, co robi.
+
+Pomoc
+
+## Pytania
+
+**Czego potrzebuję?**
+
+Home Assistanta 2025.1 lub nowszego i telewizora LG z webOS. Aplikacja na Google TV jest w przygotowaniu. Do tego czasu Alvuna działa w przeglądarce telewizora pod adresem Twojego Home Assistanta z dopiskiem /alvuna/tv/.
+
+**Czy muszę coś konfigurować?**
+
+Nie. Układ powstaje z obszarów, pięter i urządzeń, które masz już w Home Assistancie. Jeśli coś jest zbędne, ukryjesz to w panelu Alvuna albo przytrzymując OK na kaflu.
+
+**Czy telewizor może sterować wszystkim?**
+
+Telewizor dostaje osobnego użytkownika bez uprawnień administratora. Domyślnie łączy się tylko w sieci lokalnej. Na dostęp spoza domu zgadzasz się sam przy parowaniu.
+
+**Jak odłączyć telewizor?**
+
+Usuń urządzenie Alvuna TV w Ustawieniach → Urządzenia i usługi. Dostęp znika natychmiast. Na samym telewizorze możesz też się wylogować w Ustawieniach → Połączenie.
+
+**Ile to kosztuje?**
+
+Integracja dla Home Assistanta jest darmowa i ma otwarty kod na licencji MIT. Jeśli Ci się przydaje, możesz [postawić mi kawę](https://buymeacoffee.com/endurance71).
+
+[Zgłoś problem](https://github.com/endurance71/alvuna/issues) [kontakt@shipapp.pl](mailto:kontakt@shipapp.pl) [Postaw kawę](https://buymeacoffee.com/endurance71)
+
+---
+
+Adres: https://alvuna.shipapp.pl/privacy.html
+
+# Polityka prywatności
+
+Aplikacja Alvuna na telewizory i integracja Alvuna dla Home Assistanta · obowiązuje od 24 listopada 2026
+
+W skrócie: Alvuna łączy telewizor wyłącznie z Twoim Home Assistantem. Nie mamy serwera, do którego trafiałyby Twoje dane, aplikacja nie zbiera statystyk i nie wyświetla reklam.
+
+## Kto odpowiada za aplikację
+
+Alvunę wydaje ShipApp, marka firmy MT Hub Damian Motyliński, 76-200 Słupsk, NIP 8393229228, REGON 521882353. W sprawach prywatności napisz na [kontakt@shipapp.pl](mailto:kontakt@shipapp.pl).
+
+## Jak działa Alvuna
+
+Alvuna składa się z dwóch części: integracji instalowanej w Twoim Home Assistancie i aplikacji na telewizorze. Telewizor pobiera stan domu (pokoje, urządzenia, pogodę, obraz z kamer) bezpośrednio z Twojego Home Assistanta i wysyła do niego polecenia, na przykład włączenie światła. Te dane nie przechodzą przez żaden nasz serwer.
+
+## Jakie dane są przetwarzane i gdzie
+
+- **Na telewizorze:** adresy Home Assistantów, z którymi telewizor jest sparowany, nadane im nazwy, tokeny dostępu oraz ustawienia wyglądu (tapeta, kafle, wygaszacz). Zostają w pamięci aplikacji na telewizorze, dopóki jej nie usuniesz albo się nie wylogujesz.
+- **W Twoim Home Assistancie:** przy parowaniu integracja tworzy osobnego użytkownika dla telewizora (bez uprawnień administratora) i zapisuje Twoje ustawienia układu (ukryte elementy, nazwy, kolejność). Kontrolujesz to Ty, jako administrator Home Assistanta.
+- **W sieci lokalnej:** aplikacja szuka Home Assistanta w Twojej sieci, żeby nie trzeba było wpisywać adresu pilotem: nasłuchuje jego ogłoszenia (mDNS), pyta o nazwę homeassistant.local, a gdy to nic nie da, sprawdza port 8123 pod adresami podsieci, w której jest telewizor. Te zapytania nie wychodzą poza Twoją sieć.
+- **Przykładowy dom:** przycisk „Wypróbuj przykładowy dom” otwiera pokaz z tej strony (alvuna.shipapp.pl) z wymyślonymi urządzeniami. Nie łączy się wtedy z Twoim Home Assistantem i niczego o nim nie wysyła.
+
+## Czego nie robimy
+
+- Nie zbieramy danych osobowych ani danych o Twoim domu.
+- Aplikacja nie ma analityki, raportów o błędach wysyłanych do nas, reklam ani narzędzi śledzących.
+- Nie sprzedajemy ani nie udostępniamy danych, bo ich nie mamy.
+- Telewizor nie poznaje Twojego hasła do Home Assistanta: parowanie odbywa się kodem, który zatwierdzasz sam.
+
+## Usługi innych firm
+
+Alvuna nie korzysta z usług zewnętrznych. Jeśli łączysz telewizor z Home Assistantem przez dostęp zdalny (na przykład Home Assistant Cloud albo własny serwer pośredniczący), ruch przechodzi przez tę usługę na zasadach jej dostawcy. Aplikację pobierasz ze sklepu producenta telewizora, który przetwarza dane według własnej polityki.
+
+## Jak usunąć dane
+
+- Na telewizorze: Ustawienia → Połączenie → Wyloguj albo usunięcie aplikacji.
+- W Home Assistancie: usunięcie urządzenia Alvuna TV kasuje użytkownika telewizora i jego tokeny. Usunięcie integracji Alvuna kasuje też ustawienia układu.
+
+## Ta strona
+
+alvuna.shipapp.pl nie używa plików cookie ani formularzy, a nasz serwer w Unii Europejskiej nie zapisuje dziennika odwiedzin tej strony. Ruch przechodzi przez Cloudflare (sieć dostarczania treści i ochrona strony), który może przez krótki czas przetwarzać adres IP odwiedzającego w celach bezpieczeństwa.
+
+Odwiedziny liczymy narzędziem Cloudflare Web Analytics, tak jak na shipapp.pl. Działa bez plików cookie i nie identyfikuje osób: widzimy tylko zbiorcze liczby, czyli które strony otwierano, z jakiego kraju i z jakiej strony przyszło wejście, na jakim typie urządzenia i przeglądarki oraz jak szybko strona się wczytała. Celem jest sprawdzenie, czy ktoś odwiedza stronę i co go interesuje; podstawą jest nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO). Cloudflare może przetwarzać te dane także poza Europejskim Obszarem Gospodarczym, na podstawie standardowych klauzul umownych.
+
+## Dzieci
+
+Alvuna nie jest skierowana do dzieci i nie zbiera danych o żadnych użytkownikach, również o dzieciach.
+
+## Twoje prawa i zmiany
+
+Na podstawie RODO masz prawo zapytać, czy przetwarzamy Twoje dane, i złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa). Ponieważ nie przechowujemy danych użytkowników, w praktyce wszystkie dane są pod Twoją kontrolą na telewizorze i w Home Assistancie. O zmianach tej polityki poinformujemy na tej stronie, z nową datą obowiązywania.
+
+---
+
+Adres: https://alvuna.shipapp.pl/en/
+
+# Your home on the TV.
+
+Alvuna brings Home Assistant to the big screen: rooms, lights, scenes, cameras and weather, laid out for the remote. No dashboard to build, nothing to type on the TV.
+
+Get started [Code on GitHub](https://github.com/endurance71/alvuna)
+
+LG webOS · Google TV soon · also runs in the TV's browser
+
+**The whole home on one screen** Security, cameras, what is running, scenes and rooms. The layout builds itself from Home Assistant's areas.
+
+This is the real app with a sample home. Move the mouse onto the screen to drive it yourself.
+
+How it works
+
+## Three steps and your home is on screen.
+
+The TV never gets your password. It shows a code, and you confirm it in Home Assistant, where you are already signed in.
+
+### Add Alvuna
+
+In Home Assistant: Settings → Marketplace. No restart needed to install.
+
+Alvuna Integration · Home Assistant on your TV
+
+Download
+
+### Open the app on the TV
+
+Alvuna finds Home Assistant on your network and shows a code.
+
+Pair this TV
+
+K 7 M 4 Q X
+
+### Type the code in Home Assistant
+
+Settings → Devices & services → Discovered → Alvuna TV. A moment later the TV shows your home.
+
+Code from the TV
+
+K7M4QX
+
+Submit
+
+Features
+
+## A ready layout that knows your home.
+
+### Lays itself out
+
+Rooms from Home Assistant's areas and floors, each with its lights, blinds and thermometer. Cameras, people, weather and whatever is running fall into place. Add a device and the TV shows it right away.
+
+### A room in a side panel
+
+Lights with brightness, blinds, temperature and humidity. All with the remote, no menus to dig through.
+
+### Cameras and the doorbell
+
+Every camera full screen. When someone rings, an automation puts the front door on every TV.
+
+### Knows what needs attention
+
+An open window, a leak, a low battery, finished laundry, tomorrow's bin collection. All in one panel on the left.
+
+### Hide what you don't need
+
+Hold OK on a tile, or use the Alvuna panel in Home Assistant: hide, rename and reorder. No YAML.
+
+### Several homes on one screen
+
+Your flat, your parents' house, the summer cabin. Each paired on its own, one press to switch.
+
+### Kind to OLED screens
+
+Dimming, a screensaver with a wandering clock and an invisible pixel shift. Smooth animation even on an ordinary TV.
+
+Made for the remote
+
+## Designed for the sofa, not the mouse.
+
+Alvuna is not a Home Assistant page blown up for the TV. Every screen was designed from scratch for the remote and for a few metres away.
+
+01
+
+### Arrows, OK and Back
+
+Every screen works with the arrows alone. Back always closes what opened, and from the first row returns to the TV.
+
+02
+
+### Focus you can always see
+
+The focused tile grows and lights up. Settings add an outline in the accent colour.
+
+03
+
+### Readable from the sofa
+
+Drawn for 1920 × 1080 seen from a few metres: no text smaller than 24 pixels, large tiles.
+
+04
+
+### Panels instead of pages
+
+Details slide in from the side while the home stays behind. You never get lost and always know the way back.
+
+05
+
+### Hold OK
+
+A tile's menu without going into settings: hide what you don't need.
+
+06
+
+### Magic Remote works too
+
+The pointer focuses a tile, a click is OK and the wheel scrolls the rows.
+
+### Smooth on an ordinary TV too
+
+Only movement and opacity animate, and the graphics chip does that work. The screen redraws only what changed, and the frosted glass is painted once instead of blurred live every frame. The app's files are compressed, and its icons come from your own Home Assistant.
+
+### Options for slower TVs
+
+In Settings on the TV, with the remote:
+
+- **Tiles** Frosted glass (the prettiest), Transparent or Solid colour (the lightest).
+- **Animations** Turn them off under Performance when the TV can't keep up.
+- **Screensaver** After 1 to 60 minutes or never, with dimming before it.
+- **OLED care** Every 3 minutes the picture moves a few pixels.
+- **Exit** The app closes itself when nobody uses the remote.
+
+Privacy
+
+## Your home stays yours.
+
+Alvuna has no cloud of its own. The TV talks only to your Home Assistant, and we receive no data at all.
+
+[Privacy policy](https://alvuna.shipapp.pl/en/privacy.html)
+
+- No account, no sign-up, no ads.
+- No tracking: this page only counts anonymous visits, without cookies.
+- Each TV gets its own user, without admin rights.
+- Remove a TV in Home Assistant and its access is gone at once.
+- Open source: anyone can check what it does.
+
+Help
+
+## Questions
+
+**What do I need?**
+
+Home Assistant 2025.1 or newer and an LG TV with webOS. The Google TV app is in the works; until then Alvuna runs in the TV's browser at your Home Assistant's address followed by /alvuna/tv/.
+
+**Do I have to set anything up?**
+
+No. The layout comes from the areas, floors and devices you already have in Home Assistant. Anything you don't need you hide in the Alvuna panel, or by holding OK on its tile.
+
+**Can the TV control everything?**
+
+The TV gets a user of its own without admin rights. By default it connects only on your local network; access from outside the home is something you allow yourself when pairing.
+
+**How do I disconnect a TV?**
+
+Delete the Alvuna TV device under Settings → Devices & services; its access ends immediately. On the TV itself you can also sign out under Settings → Connection.
+
+**What does it cost?**
+
+The Home Assistant integration is free and open source under the MIT licence. If it is useful to you, you can [buy me a coffee](https://buymeacoffee.com/endurance71).
+
+[Report a problem](https://github.com/endurance71/alvuna/issues) [kontakt@shipapp.pl](mailto:kontakt@shipapp.pl) [Buy me a coffee](https://buymeacoffee.com/endurance71)
+
+---
+
+Adres: https://alvuna.shipapp.pl/en/privacy.html
+
+# Privacy policy
+
+The Alvuna TV app and the Alvuna integration for Home Assistant · effective 24 November 2026
+
+In short: Alvuna connects your TV to your own Home Assistant and nothing else. We have no server your data could reach, the app collects no statistics and shows no ads.
+
+## Who is responsible
+
+Alvuna is published by ShipApp, a brand of MT Hub Damian Motyliński, 76-200 Słupsk, Poland, tax ID (NIP) 8393229228, REGON 521882353. For privacy questions write to [kontakt@shipapp.pl](mailto:kontakt@shipapp.pl).
+
+## How Alvuna works
+
+Alvuna has two parts: an integration you install in your Home Assistant and an app on the TV. The TV reads the state of your home (rooms, devices, weather, camera images) directly from your Home Assistant and sends it commands, such as turning on a light. None of this passes through a server of ours.
+
+## What data is processed, and where
+
+- **On the TV:** the addresses of the Home Assistants the TV is paired with, the names you gave them, access tokens and look settings (wallpaper, tiles, screensaver). They stay in the app's storage on the TV until you remove the app or sign out.
+- **In your Home Assistant:** when you pair a TV, the integration creates a separate user for it (without admin rights) and stores your layout adjustments (hidden items, names, order). You control these as the administrator of your Home Assistant.
+- **On your local network:** the app looks for Home Assistant on your network so you don't have to type an address with the remote: it listens for its announcement (mDNS), asks for homeassistant.local and, if that finds nothing, checks port 8123 on the addresses of the TV's own subnet. These requests stay inside your network.
+- **Sample home:** "Try a sample home" opens the demo from this website (alvuna.shipapp.pl) with made-up devices. It does not connect to your Home Assistant and sends nothing about it.
+
+## What we don't do
+
+- We don't collect personal data or data about your home.
+- The app has no analytics, no crash reports sent to us, no ads and no tracking tools.
+- We don't sell or share data, because we have none.
+- The TV never learns your Home Assistant password: pairing uses a code that you confirm yourself.
+
+## Other companies' services
+
+Alvuna uses no third-party services. If you connect the TV to Home Assistant through remote access (for example Home Assistant Cloud or your own proxy), that traffic goes through that service on its provider's terms. You get the app from your TV maker's store, which processes data under its own policy.
+
+## Deleting data
+
+- On the TV: Settings → Connection → Sign out, or remove the app.
+- In Home Assistant: deleting the Alvuna TV device removes the TV's user and its tokens. Removing the Alvuna integration also deletes the layout adjustments.
+
+## This website
+
+alvuna.shipapp.pl uses no cookies or forms, and our server in the European Union keeps no log of visits to it. Traffic passes through Cloudflare (content delivery and protection), which may briefly process a visitor's IP address for security.
+
+We count visits with Cloudflare Web Analytics, as on shipapp.pl. It sets no cookies and identifies no one: we see only totals, that is which pages were opened, from which country and from which referring page, on what kind of device and browser, and how fast the page loaded. The purpose is to know whether anyone visits and what interests them; the legal basis is our legitimate interest (Art. 6(1)(f) GDPR). Cloudflare may process this data outside the European Economic Area as well, under standard contractual clauses.
+
+## Children
+
+Alvuna is not aimed at children and collects no data about any user, children included.
+
+## Your rights and changes
+
+Under the GDPR you may ask whether we process your data and lodge a complaint with the Polish data protection authority, the President of the Personal Data Protection Office (ul. Stawki 2, 00-193 Warsaw), or the authority where you live. Since we keep no user data, in practice all data stays under your control on the TV and in Home Assistant. We will announce changes to this policy on this page, with a new effective date.
