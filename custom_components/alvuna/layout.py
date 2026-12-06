@@ -252,6 +252,18 @@ def _auto(hass: HomeAssistant, options: dict[str, Any], hidden: set[str]) -> dic
     return auto
 
 
+def in_room(item: dict[str, Any], room: str, named: bool) -> dict[str, Any]:
+    """An item listed under its room needs no room in its name: "Salon LED regał" in Salon is "LED regał". A name the
+    household wrote in the panel stays as written, and so does a name that would be left empty."""
+    name, prefix = item["name"], room.strip()
+    if named or not prefix or not name.casefold().startswith(prefix.casefold()):
+        return item
+    rest = name[len(prefix):]
+    if not rest[:1] in (" ", "-", "_", ":", "–") or not (rest := rest.lstrip(" -_:–")):
+        return item
+    return {**item, "name": rest[:1].upper() + rest[1:]}
+
+
 def _ordered(ids: list[str], order: list[str]) -> list[str]:
     """ids in the household's order: the ones it placed first, in its order, then the rest as they come."""
     rank = {i: n for n, i in enumerate(order)}
@@ -285,9 +297,10 @@ def build_layout(hass: HomeAssistant, options: dict[str, Any], overrides: dict[s
             continue
         room = dict(by_id[rid])
         room["name"] = names.get(rid) or room["name"]
+        area_name = by_id[rid]["name"]
         for key in ("lights", "covers", "humidifiers"):
             if key in room:
-                kept = [item(e) for e in room[key] if e not in hidden]
+                kept = [in_room(item(e), area_name, e in names) for e in room[key] if e not in hidden]
                 if kept:
                     room[key] = kept
                 else:

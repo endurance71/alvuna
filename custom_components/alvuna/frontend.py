@@ -1,4 +1,4 @@
-"""Serves Alvuna's frontend: the TV app and the Alvuna panel in Home Assistant's sidebar."""
+"""Serves Alvuna's frontend: the TV app, the Alvuna panel and the Dom dashboard in Home Assistant's sidebar."""
 
 from __future__ import annotations
 
@@ -9,17 +9,18 @@ from pathlib import Path
 from aiohttp import web
 
 from homeassistant.components import panel_custom
-from homeassistant.components.frontend import async_remove_panel
+from homeassistant.components.frontend import add_extra_js_url, async_remove_panel, remove_extra_js_url
 from homeassistant.components.http import HomeAssistantView, StaticPathConfig
 from homeassistant.core import HomeAssistant, callback
 
-from .const import DOMAIN, PANEL_FILE, URL_STATIC, URL_TV
+from .const import DASHBOARD_FILE, DASHBOARD_PANEL, DOMAIN, PANEL_FILE, URL_STATIC, URL_TV
 
 _LOGGER = logging.getLogger(__name__)
 
 WWW = Path(__file__).parent / "www"
 DATA_PATHS = f"{DOMAIN}_static_paths"
 DATA_PANEL = f"{DOMAIN}_panel"
+DATA_DASHBOARD = f"{DOMAIN}_dashboard"
 
 
 def _file_hash(path: Path) -> str:
@@ -56,13 +57,31 @@ async def async_register_frontend(hass: HomeAssistant) -> None:
             require_admin=True,
         )
         hass.data[DATA_PANEL] = True
+    # The Dom dashboard (every user): a panel of its own, and the same file as a Lovelace card on every dashboard.
+    dashboard = WWW / "static" / DASHBOARD_FILE
+    if dashboard.is_file():
+        url = f"{URL_STATIC}/{DASHBOARD_FILE}?v={await hass.async_add_executor_job(_file_hash, dashboard)}"
+        await panel_custom.async_register_panel(
+            hass,
+            webcomponent_name="alvuna-home-panel",
+            frontend_url_path=DASHBOARD_PANEL,
+            module_url=url,
+            sidebar_title="Dom" if (hass.config.language or "").startswith("pl") else "Home",
+            sidebar_icon="mdi:home-variant-outline",
+            require_admin=False,
+        )
+        add_extra_js_url(hass, url)
+        hass.data[DATA_DASHBOARD] = url
 
 
 @callback
 def async_unregister_frontend(hass: HomeAssistant) -> None:
-    """Take the panel out of the sidebar."""
+    """Take the panels out of the sidebar and the card out of Lovelace."""
     if hass.data.pop(DATA_PANEL, None):
         async_remove_panel(hass, DOMAIN)
+    if url := hass.data.pop(DATA_DASHBOARD, None):
+        async_remove_panel(hass, DASHBOARD_PANEL)
+        remove_extra_js_url(hass, url)
 
 
 class TvIndexView(HomeAssistantView):

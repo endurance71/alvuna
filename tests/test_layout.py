@@ -8,7 +8,7 @@ from homeassistant.setup import async_setup_component
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.alvuna.const import DOMAIN
-from custom_components.alvuna.layout import build_editor, build_layout, readable
+from custom_components.alvuna.layout import build_editor, build_layout, in_room, readable
 
 
 def _entity(hass, registry, entity_id, area=None, state="on", **attrs):
@@ -135,6 +135,21 @@ def test_readable_names() -> None:
     assert readable("motion_sensor_kitchen", "x") == "Motion kitchen"
     assert readable("192_168_10_193 Garaż przód", "x") == "Garaż przód"
     assert readable("192.168.1.20", "kamera") == "kamera"
+
+
+async def test_room_name_left_out_of_its_items(hass: HomeAssistant) -> None:
+    ids = await _home(hass)
+    ents = er.async_get(hass)
+    _entity(hass, ents, "light.salon_led", ids["living"], friendly_name="Salon LED regał")
+    _entity(hass, ents, "light.salonik", ids["living"], friendly_name="Salonik")
+    salon = build_layout(hass, {})["rooms"][0]
+    names = {x["entity"]: x["name"] for x in salon["lights"]}
+    assert names["light.salon_led"] == "LED regał"  # the tile already says Salon
+    assert names["light.salonik"] == "Salonik"  # not the room's name followed by more
+    assert names["light.salon"] == "salon"  # nothing would be left
+    renamed = build_layout(hass, {}, {"names": {"light.salon_led": "Salon regał"}})["rooms"][0]
+    assert next(x for x in renamed["lights"] if x["entity"] == "light.salon_led")["name"] == "Salon regał"
+    assert in_room({"name": "kuchnia – wyspa"}, "Kuchnia", False)["name"] == "Wyspa"
 
 
 async def test_overrides_rename_order_add(hass: HomeAssistant) -> None:
