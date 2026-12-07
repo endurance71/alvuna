@@ -41,12 +41,22 @@ async def test_serves_tv_and_panel(hass: HomeAssistant, hass_client_no_auth) -> 
     panel = await client.get("/alvuna/static/alvuna-panel.js")
     assert panel.status == 200 and "max-age" in panel.headers["Cache-Control"]
 
+    # The Dom dashboard: a panel for every user, and the same file as a card Lovelace loads on every page.
+    dom = hass.data["frontend_panels"]["alvuna-home"]
+    assert not dom.require_admin and dom.config["_panel_custom"]["name"] == "alvuna-home-panel"
+    url = dom.config["_panel_custom"]["module_url"]
+    assert url.startswith("/alvuna/static/alvuna-dashboard.js?v=")
+    assert url in hass.data["frontend_extra_module_url"].urls
+    assert (await client.get(url)).status == 200
+
     bare = await client.get("/alvuna/tv?dashboard=x", allow_redirects=False)
     assert bare.status == 302
     assert bare.headers["Location"] == "/alvuna/tv/?dashboard=x"
 
     assert await hass.config_entries.async_unload(entry.entry_id)
     assert "alvuna" not in hass.data["frontend_panels"]
+    assert "alvuna-home" not in hass.data["frontend_panels"]
+    assert url not in hass.data["frontend_extra_module_url"].urls
 
 
 async def test_options(hass: HomeAssistant) -> None:

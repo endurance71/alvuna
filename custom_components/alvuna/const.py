@@ -6,6 +6,10 @@ DOMAIN = "alvuna"
 URL_STATIC = "/alvuna/static"  # the sidebar panel and the fonts
 URL_TV = "/alvuna/tv"  # the TV app
 PANEL_FILE = "alvuna-panel.js"
+# The dashboard for phones, laptops and wall tablets: the Dom panel for every user, and the custom:alvuna-dashboard card
+# that Lovelace loads on every page (one file defines both).
+DASHBOARD_FILE = "alvuna-dashboard.js"
+DASHBOARD_PANEL = "alvuna-home"
 
 # Options (Settings → Integrations → Alvuna → Configure).
 CONF_SOURCE = "source"  # where the layout comes from
