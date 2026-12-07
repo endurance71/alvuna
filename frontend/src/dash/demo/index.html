@@ -14,7 +14,8 @@ html { background: #05090D !important; }
 html, body { margin: 0; min-height: 100%; }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1;
   background: linear-gradient(180deg, rgba(4,12,18,.30) 0%, rgba(4,12,18,.50) 40%, rgba(4,12,18,.78) 100%), url(/img/wallpapers/mgla.webp) center/cover no-repeat; }
-alvuna-dashboard { display: block; --lime: #E2BE8A; --lime-ink: #2B1E0C; }
+/* Standalone on a phone there is no HA header above the card: it starts below the status bar and the Dynamic Island. */
+alvuna-dashboard { display: block; padding-top: env(safe-area-inset-top); --lime: #E2BE8A; --lime-ink: #2B1E0C; }
 </style>
 </head>
 <body>
