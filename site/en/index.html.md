@@ -8,9 +8,9 @@ url: https://alvuna.shipapp.pl/en/
 
 Alvuna brings Home Assistant to the big screen: rooms, lights, scenes, cameras and weather, laid out for the remote. No dashboard to build, nothing to type on the TV.
 
-Get started [Code on GitHub](https://github.com/endurance71/alvuna)
+Get started [Code on GitHub](https://github.com/endurance71/alvuna) [Get it on Google Play](https://play.google.com/store/apps/details?id=app.alvuna.tv&hl=en)
 
-LG webOS · Google TV soon · also runs in the TV's browser
+Google TV and Android TV · LG webOS · also runs in the TV's browser
 
 **The whole home on one screen** Security, cameras, what is running, scenes and rooms. The layout builds itself from Home Assistant's areas.
 
@@ -32,7 +32,7 @@ Download
 
 ### Open the app on the TV
 
-Alvuna finds Home Assistant on your network and shows a code.
+Alvuna finds Home Assistant on your network and shows a code. On Google TV and Android TV, get it from [Google Play](https://play.google.com/store/apps/details?id=app.alvuna.tv&hl=en).
 
 Pair this TV
 
@@ -156,7 +156,7 @@ Help
 
 **What do I need?**
 
-Home Assistant 2025.1 or newer and an LG TV with webOS. The Google TV app is in the works; until then Alvuna runs in the TV's browser at your Home Assistant's address followed by /alvuna/tv/.
+Home Assistant 2025.1 or newer and a TV with Google TV or Android TV (the app is on [Google Play](https://play.google.com/store/apps/details?id=app.alvuna.tv&hl=en)) or an LG TV with webOS. On any other TV Alvuna runs in the browser at your Home Assistant's address followed by /alvuna/tv/.
 
 **Do I have to set anything up?**
 

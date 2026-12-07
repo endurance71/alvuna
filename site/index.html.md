@@ -8,9 +8,9 @@ url: https://alvuna.shipapp.pl/
 
 Alvuna pokazuje Home Assistanta na dużym ekranie: pokoje, światła, sceny, kamery i pogodę, ułożone pod pilota. Nie budujesz dashboardu i nic nie wpisujesz na telewizorze.
 
-Jak zacząć [Kod na GitHubie](https://github.com/endurance71/alvuna)
+Jak zacząć [Kod na GitHubie](https://github.com/endurance71/alvuna) [Pobierz z Google Play](https://play.google.com/store/apps/details?id=app.alvuna.tv&hl=pl)
 
-LG webOS · Google TV wkrótce · działa też w przeglądarce telewizora
+Google TV i Android TV · LG webOS · działa też w przeglądarce telewizora
 
 **Cały dom na jednym ekranie** Ochrona, kamery, to co teraz pracuje, sceny i pokoje. Układ powstaje sam z obszarów Home Assistanta.
 
@@ -32,7 +32,7 @@ Pobierz
 
 ### Otwórz aplikację na telewizorze
 
-Alvuna sama znajdzie Home Assistanta w sieci i pokaże kod.
+Alvuna sama znajdzie Home Assistanta w sieci i pokaże kod. Na Google TV i Android TV pobierzesz ją z [Google Play](https://play.google.com/store/apps/details?id=app.alvuna.tv&hl=pl).
 
 Sparuj ten telewizor
 
@@ -156,7 +156,7 @@ Pomoc
 
 **Czego potrzebuję?**
 
-Home Assistanta 2025.1 lub nowszego i telewizora LG z webOS. Aplikacja na Google TV jest w przygotowaniu. Do tego czasu Alvuna działa w przeglądarce telewizora pod adresem Twojego Home Assistanta z dopiskiem /alvuna/tv/.
+Home Assistanta 2025.1 lub nowszego i telewizora z Google TV albo Android TV (aplikacja jest w [Google Play](https://play.google.com/store/apps/details?id=app.alvuna.tv&hl=pl)) lub LG z webOS. Na innym telewizorze Alvuna działa w przeglądarce pod adresem Twojego Home Assistanta z dopiskiem /alvuna/tv/.
 
 **Czy muszę coś konfigurować?**
 

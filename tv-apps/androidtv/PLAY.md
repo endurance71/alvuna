@@ -183,3 +183,8 @@ Assistant.
   plus "rest of the world", full rollout. 13 changes sent; Play first runs quick pre-checks (up to 14 min), then the
   review (usually up to 7 days). Managed publishing is **off**, so the app goes live as soon as it is approved.
   Watch the Publishing overview and the Policy status page for the result; the TV review can be rejected separately.
+- **2026-12-07, approved and live** (12 days in review, no policy issues raised): production release `1 (1.0.0)`
+  published to 100% ("Aktualizacja aplikacji została opublikowana"), store page public at
+  https://play.google.com/store/apps/details?id=app.alvuna.tv with PEGI 3. IARC sent the live-rating notice the
+  same day (the Global Rating ID can be reused by other IARC storefronts; redo the questionnaire only if the app's
+  content changes). Still open in Play Console: the trader-status declaration, due by 1 February 2027.
