@@ -11,11 +11,16 @@ A static site (`site/`), served by Caddy on the ShipApp VPS from `/srv/alvuna-si
   so every tile, panel and animation on the page is the app's own. `demo.css` frosts the tiles with backdrop-filter
   (the app's canvas frost flickered when a browser scaled the whole screen into the photo) and draws the ring that
   stands in for the mouse. `app/mdi/` holds Material Design Icons chunks (Apache 2.0), as Home Assistant serves them.
+- `dom/`: the Dom panel's demo (the `alvuna-dashboard` card for phones, laptops and wall tablets) on the same made-up
+  home, built by the same `build-site.mjs` from `src/dash/demo/main.js`: a small stand-in for HA's `hass` object
+  (states and services from `src/tv/demo/ha.js`, the layout from `home.js`) and an `ha-icon` that draws from `app/mdi/`.
+  `dom/?lang=en` speaks English. The "Every screen" section shows it as screenshots (`img/dom/`, `img/dom/en/`):
+  phone 390×844 at 2×, tablet 1180×820 and laptop 1440×900, taken from `dom/` with Chrome's device emulation.
 - `tour.js` drives the demo like a remote (keys into the app's window) through the features; the page shows a bar to
   pause it and pick a step, and pauses it while the mouse is on the TV.
 - `img/`: web-sized copies of AI-generated pictures (Gemini): the living room (`livingroom.jpg`, with the lamp and the
   LED strip as separate light layers added on top with plus-lighter), camera stills (`img/cam/camera.<id>.jpg`),
-  the household's avatars, two photo wallpapers and `img/feat/`, screenshots of the demo for the feature cards. The
+  the household's avatars, two photo wallpapers, two album covers cut from them (`img/media/`) and `img/feat/`, screenshots of the demo for the feature cards. The
   full-size sources stay out of git (`img/src/`).
 - For AI agents (https://llmstxt.org) `node frontend/build-llms.mjs` writes, from the pages: `llms.txt` (what
   Alvuna is, the pages linked to their Markdown copies), `llms-full.txt` (all pages in one text), a `.html.md`

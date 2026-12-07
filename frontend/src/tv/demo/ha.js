@@ -72,9 +72,14 @@ export async function call(_conn, domain, service, data = {}, target) {
       else if (service === "volume_set") set(id, st.state, { volume_level: data.volume_level });
       else if (service === "volume_mute") set(id, st.state, { is_volume_muted: data.is_volume_muted });
       else if (service === "turn_off") set(id, "off");
-      else if (service === "turn_on") set(id, "on");
+      // A speaker turned on plays its track; the TV just comes on.
+      else if (service === "turn_on") set(id, st.attributes.media_title ? "playing" : "on");
+    } else if (d === "vacuum" && domain === "dreame_vacuum") {
+      set(id, "cleaning", { current_segment: data.segments?.[0] });
     } else if (d === "vacuum") {
       set(id, service === "start" ? "cleaning" : service === "return_to_base" ? "returning" : service === "pause" ? "paused" : st.state);
+    } else if (d === "select" && service === "select_option") {
+      set(id, data.option);
     } else if (["switch", "fan", "humidifier", "input_boolean"].includes(d)) {
       set(id, service === "toggle" ? (st.state === "on" ? "off" : "on") : service === "turn_on" ? "on" : "off");
     }
@@ -112,6 +117,10 @@ export async function loadHistory(_conn, list, hours = 24) {
   return { at: end, start, end, data };
 }
 export async function subscribeNotifications(_conn, cb) { cb({}); return () => {}; }
+// No integration to report to or log at; the panel's mirror (watchStates) never opens the demo.
+export const reportTv = async () => null;
+export const logTv = async () => null;
+export const watchStates = (_conn, onStates) => { onStatesCb = onStates; setTimeout(emit); return () => {}; };
 export async function entityPlatforms() { return {}; }
 
 // The page around the demo: a message as alvuna.notify sends it, a camera as alvuna.show_camera opens it, a state change.

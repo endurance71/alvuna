@@ -1,0 +1,19 @@
+/* The website demo's look, the same as the TV demo in the page's living room (src/tv/demo/ha.js, LOOK): the "Mgła"
+   photo wallpaper, the oak accent and frosted glass. Added to the card's shadow root by main.js; the card itself, as it
+   ships in Home Assistant, keeps its own look. The wallpaper is on the page behind the card (index.html), so the deck is
+   transparent here and the glass blurs the photo, as backdrop-filter does in the TV demo (demo.css there). */
+.deck { background: transparent; }
+.deck::before { display: none; }
+.tile:not(.on):not(.alert):not(.launch), .panel, .player:not(.is-on), .chip-btn, .round, .pill, .scene:not(.on) {
+  background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22);
+  -webkit-backdrop-filter: blur(32px) saturate(1.4); backdrop-filter: blur(32px) saturate(1.4); }
+.tile.alert { background: rgba(255,90,78,.24); -webkit-backdrop-filter: blur(32px) saturate(1.4); backdrop-filter: blur(32px) saturate(1.4); }
+/* Rows inside a frosted panel stay plain glass: a second blur inside the first adds nothing. */
+.panel .tile, .panel .round, .panel .chip-btn { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Light tiles of things that are on: the accent's deep shade where the bright oak would not read. */
+.tile.on .dots i.on { background: #8A6230; }
+/* The tab bar and the sheets in the wallpaper's hue (Mgła: a grey green), as the TV's side panels take it on. */
+.nav { background: rgba(38,43,41,.62); }
+.nav-badge { box-shadow: 0 0 0 2px #262B29; }
+.sheet { background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.03)), rgba(38,43,41,.72); }
+.sheet-bg { background: rgba(10,12,11,.42); }

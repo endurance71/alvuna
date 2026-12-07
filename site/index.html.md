@@ -80,6 +80,28 @@ Mieszkanie, dom rodziców, działka. Każdy sparowany osobno, przełączasz jedn
 
 Przyciemnianie, wygaszacz z wędrującym zegarem i niewidoczne przesuwanie obrazu. Animacje płynne nawet na zwykłym telewizorze.
 
+Na każdym ekranie
+
+## Ten sam dom na telefonie, laptopie i tablecie.
+
+Panel Dom w Home Assistancie pokazuje ten sam układ co telewizor i dopasowuje się do ekranu. Kafle, które ukryjesz, nazwy i kolejność z panelu Alvuna obowiązują wszędzie. Nie piszesz YAML-a.
+
+### Laptop
+
+W przeglądarce, pod tym samym adresem co Home Assistant. Kafle w czterech kolumnach, pasek kart na dole.
+
+### Tablet na ścianie
+
+Aplikacja kiosku otwiera panel Dom na cały ekran. Zegar, pogoda, sceny i pokoje na jednym widoku.
+
+### Telefon
+
+W aplikacji Home Assistant. Karty pod kciukiem.
+
+[Wypróbuj panel Dom](https://alvuna.shipapp.pl/dom/)
+
+Przykładowy dom, działa w przeglądarce. Panel Dom jest w integracji od wersji 0.1.0.
+
 Pod pilota
 
 ## Zaprojektowana na kanapę, nie pod myszkę.

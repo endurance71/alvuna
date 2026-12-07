@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2B302E">
+<meta name="robots" content="noindex">
+<title>Alvuna Dom demo</title>
+<style>
+/* The TV demo's look (src/tv/demo/ha.js): the "Mgła" photo with the TV's shade over it (lighter at the top, for the
+   clock and the weather), and the oak accent. The card paints the page with its own colour (_pageChrome): !important
+   keeps the photo's base under it. The card's own glass and sheets follow in demo.css. */
+html { background: #05090D !important; }
+html, body { margin: 0; min-height: 100%; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(4,12,18,.30) 0%, rgba(4,12,18,.50) 40%, rgba(4,12,18,.78) 100%), url(/img/wallpapers/mgla.webp) center/cover no-repeat; }
+alvuna-dashboard { display: block; --lime: #E2BE8A; --lime-ink: #2B1E0C; }
+</style>
+</head>
+<body>
+<script src="__JS__"></script>
+</body>
+</html>

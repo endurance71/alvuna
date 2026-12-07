@@ -31,3 +31,15 @@ const v = (f) => createHash("sha1").update(readFileSync(`${OUT}${f}`)).digest("h
 writeFileSync(`${OUT}index.html`, readFileSync("src/tv/index.html", "utf8").replace("__JS__", `main.js?v=${v("main.js")}`).replace("__CSS__", `styles.css?v=${v("styles.css")}`)
   .replace('<html lang="en">', '<html lang="pl">').replace("<title>Alvuna</title>", '<title>Alvuna demo</title>\n<meta name="robots" content="noindex">'));
 console.log("site/app built");
+
+// The Dom panel's demo (site/dom/): the alvuna-dashboard card on the same made-up home, with src/dash/demo/main.js
+// standing in for Home Assistant (a small `hass`, ha-icon from the site's MDI chunks). Same path swaps as the TV demo.
+const DOM = new URL("../site/dom/", import.meta.url).pathname;
+rmSync(DOM, { recursive: true, force: true });
+mkdirSync(DOM, { recursive: true });
+await build({ entryPoints: { main: "src/dash/demo/main.js" }, outdir: DOM, bundle: true, minify: true, format: "iife", target: "chrome108",
+  external: ["/local/*", "/alvuna/*", "/static/*", "/img/*"], loader: { ".css": "text" }, plugins: [swapHa], logLevel: "warning" });
+writeFileSync(`${DOM}main.js`, readFileSync(`${DOM}main.js`, "utf8").replaceAll("/static/mdi/", "/app/mdi/").replaceAll("/alvuna/static/fonts/", "/fonts/"));
+const vd = createHash("sha1").update(readFileSync(`${DOM}main.js`)).digest("hex").slice(0, 8);
+writeFileSync(`${DOM}index.html`, readFileSync("src/dash/demo/index.html", "utf8").replace("__JS__", `main.js?v=${vd}`));
+console.log("site/dom built");

@@ -1370,10 +1370,11 @@ class AlvunaDashboard extends HTMLElement {
     this._apply(config);
   }
 
-  // Before the deck is drawn (no shadow root yet), a line of plain text in the card's own light DOM.
+  // Before the deck is drawn (no shadow root yet), a line of plain text in the card's own light DOM. Its padding and
+  // font go when the deck is drawn (_render), or the deck would sit inside a 24 px frame.
   _waiting(text) {
     if (this.shadowRoot) return;
-    this.style.cssText += ";display:block;padding:24px;font:16px/1.4 var(--primary-font-family, sans-serif);color:var(--secondary-text-color)";
+    Object.assign(this.style, { display: "block", padding: "24px", font: "16px/1.4 var(--primary-font-family, sans-serif)", color: "var(--secondary-text-color)" });
     this.textContent = text;
   }
 
@@ -1405,6 +1406,9 @@ class AlvunaDashboard extends HTMLElement {
         [dishwasher.remaining]: 9, [dishwasher.duration]: 140, [dishwasher.progress]: 94, [dishwasher.power]: 12 }),
     } : null;
     this._render();
+    // The layout arrives after hass: run what hass starts (forecast, waste, monthly figures) now, not at the next state
+    // change, which in a quiet home can be minutes away.
+    if (this._hass) this.hass = this._hass;
   }
 
   set hass(hass) {
@@ -1689,6 +1693,8 @@ class AlvunaDashboard extends HTMLElement {
   _render() {
     if (!this._config || !this._hass) return;
     if (!this.shadowRoot) {
+      for (const k of ["padding", "font", "color"]) this.style.removeProperty(k);
+      this.textContent = "";
       this.attachShadow({ mode: "open" });
       this.shadowRoot.innerHTML = `<style>${CSS}</style><div class="deck"></div><div class="sheet-host"></div>`;
       this._bind();
@@ -2225,11 +2231,14 @@ class AlvunaDashboard extends HTMLElement {
     if (!cl) return "";
     const temp = this._st(cl.temperature), h = this._st(cl.humidity), out = this._st(this._config.outdoor_temperature);
     const th = this._thermo();
+    // The automatic layout names only the thermostat (`climate.entity`): its own reading stands in for a thermometer.
+    const tc = this._st(cl.entity)?.attributes.current_temperature;
+    const cur = temp && !isNaN(temp.state) ? temp.state : tc != null && !isNaN(tc) ? tc : null;
     const parts = th ? [th.status, th.note] : [cl.name, h && !isNaN(h.state) ? t("climate.humidity_short", { v: Math.round(h.state) }) : "", out && !isNaN(out.state) ? t("climate.outside", { t: num(out.state) }) : ""];
     return `<div class="tile" role="button" tabindex="0" data-act="climate">
       <div class="head" style="justify-content:flex-start;gap:10px;align-items:center">
         <div class="ic ${th?.heating ? "heat" : "lime"}"><ha-icon icon="${th?.heating ? "mdi:fire" : "mdi:thermometer"}"></ha-icon></div><div class="kicker">${t("climate.title")}</div></div>
-      <div class="big" style="font-size:30px">${temp && !isNaN(temp.state) ? num(temp.state) + "°" : "–"}</div>
+      <div class="big" style="font-size:30px">${cur != null ? num(cur) + "°" : "–"}</div>
       <div class="sub" style="margin-top:6px">${esc(parts.filter(Boolean).join(" · "))}</div>${this._humidifierLine()}</div>`;
   }
 
