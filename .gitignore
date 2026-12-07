@@ -8,3 +8,6 @@ __pycache__/
 # Website: raw generated images and local previews stay out of git (site/img holds the web-sized copies).
 site/img/src/
 site/preview/
+
+# Local Claude Code settings (launch configs, local permissions).
+.claude/
