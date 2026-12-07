@@ -82,6 +82,28 @@ Mieszkanie, dom rodziców, działka. Każdy sparowany osobno, przełączasz jedn
 
 Przyciemnianie, wygaszacz z wędrującym zegarem i niewidoczne przesuwanie obrazu. Animacje płynne nawet na zwykłym telewizorze.
 
+Na każdym ekranie
+
+## Ten sam dom na telefonie, laptopie i tablecie.
+
+Panel Dom w Home Assistancie pokazuje ten sam układ co telewizor i dopasowuje się do ekranu. Kafle, które ukryjesz, nazwy i kolejność z panelu Alvuna obowiązują wszędzie. Nie piszesz YAML-a.
+
+### Laptop
+
+W przeglądarce, pod tym samym adresem co Home Assistant. Kafle w czterech kolumnach, pasek kart na dole.
+
+### Tablet na ścianie
+
+Aplikacja kiosku otwiera panel Dom na cały ekran. Zegar, pogoda, sceny i pokoje na jednym widoku.
+
+### Telefon
+
+W aplikacji Home Assistant. Karty pod kciukiem.
+
+[Wypróbuj panel Dom](https://alvuna.shipapp.pl/dom/)
+
+Przykładowy dom, działa w przeglądarce. Panel Dom jest w integracji od wersji 0.1.0.
+
 Pod pilota
 
 ## Zaprojektowana na kanapę, nie pod myszkę.
@@ -312,6 +334,28 @@ Your flat, your parents' house, the summer cabin. Each paired on its own, one pr
 ### Kind to OLED screens
 
 Dimming, a screensaver with a wandering clock and an invisible pixel shift. Smooth animation even on an ordinary TV.
+
+Every screen
+
+## The same home on a phone, a laptop and a tablet.
+
+The Dom panel in Home Assistant shows the same layout as the TV and fits the screen it is on. The tiles you hide and the names and order you set in the Alvuna panel apply everywhere. No YAML.
+
+### Laptop
+
+In the browser, at your Home Assistant's address. Tiles in four columns, the tab bar at the bottom.
+
+### Wall tablet
+
+A kiosk app opens the Dom panel full screen. Clock, weather, scenes and rooms in one view.
+
+### Phone
+
+In the Home Assistant app. Tabs under your thumb.
+
+[Try the Dom panel](https://alvuna.shipapp.pl/dom/?lang=en)
+
+A sample home that runs in your browser. The Dom panel is in the integration from version 0.1.0.
 
 Made for the remote
 

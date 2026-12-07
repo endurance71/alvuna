@@ -216,6 +216,36 @@ footer { margin-top: 120px; padding: 34px 0 44px; border-top: 1px solid var(--li
 .doc li + li { margin-top: 6px; }
 .todo { color: #B4541E; font-style: normal; }
 
+/* Every screen: the Dom panel on a laptop, a wall tablet and a phone, as screenshots in plain device frames, standing on
+   one line. Column widths are set so the three come out about the same height. */
+.devices { display: grid; grid-template-columns: 1fr .8fr .28fr; grid-template-rows: auto auto; gap: 0 28px; margin-top: 48px; }
+/* Each device spans the two rows of the grid (subgrid): the frames stand on one line, the captions start on one line. */
+.dev { margin: 0; display: grid; grid-row: span 2; grid-template-rows: subgrid; min-width: 0; }
+.dev-frame { align-self: end; background: #0d0f10; box-shadow: 0 22px 44px -26px rgba(40,30,15,.5); }
+.dev-frame img { display: block; width: 100%; height: auto; }
+.dev.laptop .dev-frame { padding: 8px 8px 10px; border-radius: 16px 16px 6px 6px; position: relative; }
+.dev.laptop .dev-frame img { border-radius: 8px 8px 2px 2px; }
+.dev.laptop .dev-frame::after { content: ""; position: absolute; left: -6%; right: -6%; bottom: -12px; height: 12px;
+  border-radius: 0 0 14px 14px; background: linear-gradient(180deg, #CFC8BD, #B5AC9F); }
+.dev.tablet .dev-frame { padding: 10px; border-radius: 22px; }
+.dev.tablet .dev-frame img { border-radius: 12px; }
+.dev.phone .dev-frame { padding: 6px; border-radius: 30px; }
+.dev.phone .dev-frame img { border-radius: 24px; }
+.dev figcaption { margin-top: 38px; }
+.dev h3 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+.dev p { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
+.dev-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 40px; }
+.dev-cta p { margin: 0; color: var(--faint); font-size: 15px; }
+@media (max-width: 900px) {
+  .devices { grid-template-columns: 1fr .36fr; grid-template-rows: auto auto auto auto; gap: 0 20px; }
+  .dev.laptop { grid-column: 1 / -1; margin-bottom: 36px; }
+}
+@media (max-width: 640px) {
+  .devices { grid-template-columns: 1fr .42fr; gap: 0 14px; }
+  .dev.tablet figcaption, .dev.phone figcaption { margin-top: 18px; }
+  .dev p { font-size: 15px; }
+}
+
 @media (max-width: 980px) {
   .remote-grid { grid-template-columns: 1fr; gap: 40px; }
   .remote { max-width: 380px; margin: 0 auto; }

@@ -80,6 +80,28 @@ Your flat, your parents' house, the summer cabin. Each paired on its own, one pr
 
 Dimming, a screensaver with a wandering clock and an invisible pixel shift. Smooth animation even on an ordinary TV.
 
+Every screen
+
+## The same home on a phone, a laptop and a tablet.
+
+The Dom panel in Home Assistant shows the same layout as the TV and fits the screen it is on. The tiles you hide and the names and order you set in the Alvuna panel apply everywhere. No YAML.
+
+### Laptop
+
+In the browser, at your Home Assistant's address. Tiles in four columns, the tab bar at the bottom.
+
+### Wall tablet
+
+A kiosk app opens the Dom panel full screen. Clock, weather, scenes and rooms in one view.
+
+### Phone
+
+In the Home Assistant app. Tabs under your thumb.
+
+[Try the Dom panel](https://alvuna.shipapp.pl/dom/?lang=en)
+
+A sample home that runs in your browser. The Dom panel is in the integration from version 0.1.0.
+
 Made for the remote
 
 ## Designed for the sofa, not the mouse.
