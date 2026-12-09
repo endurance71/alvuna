@@ -301,6 +301,9 @@ body:not(.dimmed)::after { transition-duration: .5s; }
 .live.on { background: rgba(255,59,48,.85); }
 .live.on i { background: #fff; animation: pulse 1.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .3; } }
+.cam-sound { margin-left: auto; height: 64px; padding: 0 28px; font-size: 24px; gap: 12px; background: rgba(255,255,255,.14); }
+.cam-sound hd-icon { font-size: 30px; }
+.cam-sound.on { background: rgba(255,255,255,.26); }
 .cam-strip { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 0 30px; background: linear-gradient(transparent, rgba(0,0,0,.75)); transition: opacity .5s var(--ease), transform .5s var(--ease); }
 .camera-full.bare .cam-strip { opacity: 0; transform: translateY(40px); }
 .camera-full.bare .cam-top { opacity: 0; }

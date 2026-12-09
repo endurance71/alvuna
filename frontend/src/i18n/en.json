@@ -839,7 +839,9 @@
       "sub": "OK switches, the pencil renames, the bin removes"
     },
     "camera": {
-      "preview": "Preview"
+      "preview": "Preview",
+      "sound_on": "Sound on",
+      "sound_off": "Turn sound on"
     },
     "reconnecting": "Reconnecting to Home Assistant…",
     "failed": "That didn't work: {msg}",

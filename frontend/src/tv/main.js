@@ -40,7 +40,7 @@ const MIRROR = params.get("mirror") && window.parent !== window ? window.parent.
 let instances = loadInstances();
 let instance = currentInstance(instances);
 
-const S = { states: {}, config: null, panel: null, camera: null, camUi: { stripHidden: false, live: false }, forecast: null,
+const S = { states: {}, config: null, panel: null, camera: null, camUi: { stripHidden: false, live: false, audio: false, sound: false }, forecast: null,
   status: "connecting", toast: "", pending: {}, saver: false, lastInput: Date.now(), hist: {}, notifs: {}, platforms: {},
   panelStack: [], hidden: loadHidden(), lastKey: Date.now() };
 
@@ -277,6 +277,13 @@ function act(el) {
       return closeLayer();
     case "camera": return openCamera(Number(d.cam));
     case "camsel": S.camUi.stripHidden = !S.camUi.stripHidden; return render();
+    case "cam-sound": {
+      S.camUi.sound = !S.camUi.sound;
+      const v = camEl.querySelector("video.live-video");
+      if (v) v.muted = !S.camUi.sound;
+      stripTimer();
+      return render();
+    }
     case "close": return closeLayer();
     case "switch": {
       const to = instances.find((x) => x.id === d.id);
@@ -615,7 +622,7 @@ function openCamera(i) {
   clearTimeout(outTimer);
   S.camClosing = null;
   S.camera = i;
-  S.camUi = { stripHidden: false, live: false };
+  S.camUi = { stripHidden: false, live: false, audio: false, sound: false };
   // Focus starts on this camera's thumbnail in the strip.
   focus.scopes.set("camera", { line: "cams", items: { cams: `camsel:${i}` }, x: {} });
   stripTimer();
@@ -627,7 +634,8 @@ function cameraFollowFocus() {
   const f = document.querySelector(".cam-strip .f");
   S.camUi.stripHidden = false;
   stripTimer();
-  if (f && Number(f.dataset.cam) !== S.camera) { S.camera = Number(f.dataset.cam); S.camUi.live = false; }
+  // Sound stays on or off from camera to camera; the button shows once the next stream turns out to carry sound.
+  if (f && Number(f.dataset.cam) !== S.camera) { S.camera = Number(f.dataset.cam); Object.assign(S.camUi, { live: false, audio: false }); }
   render();
 }
 
@@ -697,6 +705,16 @@ async function mountCamera(h) {
   if (!url) return stills();
   const v = document.createElement("video");
   Object.assign(v, { autoplay: true, muted: true, playsInline: true });
+  // The sound button only for a stream that carries sound: HA's HLS has an audio track only when the camera sends AAC
+  // or MP3 (G.711 and Opus are left out), so most cameras have none. Read from what the player learns anyway (the
+  // codecs hls.js sets up, or the video's own audio tracks), nothing extra is fetched. Sound comes on only by the
+  // remote, after a key press, so autoplay is never blocked.
+  const hasAudio = () => {
+    if (!alive() || S.camUi.audio) return;
+    S.camUi.audio = true;
+    v.muted = !S.camUi.sound;
+    render();
+  };
   v.className = "live-video";
   const Hls = await loadHls().catch(() => null);
   if (!alive()) return;
@@ -709,7 +727,12 @@ async function mountCamera(h) {
     hls.loadSource(url);
     hls.attachMedia(v);
     hls.on(Hls.Events.MANIFEST_PARSED, () => v.play().catch(() => {}));
-  } else v.src = url;
+    // HA's segments carry picture and sound together: one "audiovideo" track whose codecs list says whether sound is in.
+    hls.on(Hls.Events.BUFFER_CODECS, (_, tracks) => { if (tracks?.audio || /mp4a|mp3|ac-3|ec-3|opus|flac/i.test(tracks?.audiovideo?.codec || "")) hasAudio(); });
+  } else {
+    v.src = url;
+    v.addEventListener("loadedmetadata", () => { if (v.audioTracks?.length || v.mozHasAudio) hasAudio(); }, { once: true });
+  }
   let started = false;
   const shown = () => {
     if (!alive() || started) return;
