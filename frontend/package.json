@@ -10,6 +10,6 @@
     "esbuild": "0.28.2",
     "hls.js": "^1.7.4",
     "home-assistant-js-websocket": "9.9.0",
-    "node-html-parser": "9.0.7"
+    "node-html-parser": "9.0.23"
   }
 }
