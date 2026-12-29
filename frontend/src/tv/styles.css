@@ -114,6 +114,8 @@ body:not(.dimmed)::after { transition-duration: .5s; }
    Focus animates only transform and opacity (the GPU plays those); colours switch at once, since a colour transition
    repaints on the TV's CPU every frame and made panel moves drop to ~50 fps. */
 .tile.f, .instance.f { transform: scale(1.1); }
+/* A wide tile grows by 5% only: at 10% its 33px per side would run over the 28px gap into the next tile. */
+.tile.wide.f { transform: scale(1.05); }
 .tile::after, .instance::after, .p-row::after, .btn::after, .sensors > .sensor::after { content: ""; position: absolute; inset: -1.5px; border-radius: inherit;
   box-shadow: 0 24px 48px rgba(0,0,0,.45); opacity: 0; transition: opacity .3s var(--ease); pointer-events: none; }
 .f::after { opacity: 1; }
