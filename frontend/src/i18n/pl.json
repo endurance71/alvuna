@@ -875,7 +875,9 @@
       "sub": "OK przełącza, ołówek zmienia nazwę, kosz usuwa"
     },
     "camera": {
-      "preview": "Podgląd"
+      "preview": "Podgląd",
+      "sound_on": "Dźwięk włączony",
+      "sound_off": "Włącz dźwięk"
     },
     "reconnecting": "Łączę ponownie z Home Assistantem…",
     "failed": "Nie udało się: {msg}",

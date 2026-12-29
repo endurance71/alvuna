@@ -605,6 +605,8 @@ function addHomePanel(ctx) {
 // --- camera, full screen --------------------------------------------------------------------------
 // The picture fills the screen; a strip of all cameras runs along the bottom. Left/right move along the strip and the
 // big picture follows at once; the strip hides after a few seconds without the remote and any key brings it back.
+// A camera whose live stream carries sound gets a sound button at the top (Up from the strip); the stream always starts
+// muted.
 export function renderCamera(h, i, ui) {
   const cams = h.cameras(), cam = cams[i];
   if (!cam) return "";
@@ -612,6 +614,7 @@ export function renderCamera(h, i, ui) {
     <img src="${esc(camUrl(h, c))}" alt="" decoding="async"><span>${esc(h.name(c))}</span></div>`).join("");
   return `<div class="camera-full ${ui.stripHidden ? "bare" : ""}">
     <div class="cam-stage" data-keep data-cam="${esc(cam.entity)}" data-preview="${esc(camUrl(h, cam))}" data-still="${esc(camUrl(h, cam, 0))}"></div>
-    <div class="cam-top"><span class="live ${ui.live ? "on" : ""}"><i></i>${ui.live ? t("cameras.live") : t("tv.camera.preview")}</span>${esc(h.name(cam))}</div>
+    <div class="cam-top" data-line="camtop"><span class="live ${ui.live ? "on" : ""}"><i></i>${ui.live ? t("cameras.live") : t("tv.camera.preview")}</span>${esc(h.name(cam))}
+      ${ui.audio ? `<div class="btn cam-sound ${ui.sound ? "on" : ""}" data-f="sound" data-act="cam-sound">${icon(ui.sound ? "mdi:volume-high" : "mdi:volume-off")}${t(ui.sound ? "tv.camera.sound_on" : "tv.camera.sound_off")}</div>` : ""}</div>
     <div class="cam-strip" data-line="cams"><div class="track" data-track>${thumbs}</div></div></div>`;
 }
